@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+if [ ! -f package.json ]; then
+    echo -e "Init the package\nPlease wait ..."
+    npm init -y
+    
+    sed -i '/"test":/ {
+		s/,$//; s/$/,/;
+		a\    "build": "webpack",\
+	"watch": "webpack --watch"
+    }' package.json
+fi
+
+npm install webpack webpack-cli --save-dev

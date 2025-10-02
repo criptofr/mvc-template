@@ -1,0 +1,20 @@
+RewriteEngine On
+
+# Security headers (optional for development)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Redirect all requests to index.php unless the file exists
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Allow access to all files (be careful with this in production)
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
